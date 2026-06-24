@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>On-Site Engineering</title>
+
+  <meta name="description" content="On-Site Engineering provides professional site engineering, construction support, and project coordination services in Auckland, New Zealand." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=Raleway:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Smooth scroll for internal links (optional but nice) -->
+  <style>
+    html { scroll-behavior: smooth; }
+  </style>
+
+  <!-- Slider script -->
+  <script defer>
+    document.addEventListener("DOMContentLoaded", function () {
+      const slides = document.querySelectorAll(".service-slide");
+      const dotsContainer = document.querySelector(".slider-dots");
+      const prev = document.querySelector(".slide-arrow.left");
+      const next = document.querySelector(".slide-arrow.right");
+
+      if (!slides.length || !dotsContainer || !prev || !next) return;
+
+      let current = 0;
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("active", i === index);
+        });
+
+        Array.from(dotsContainer.children).forEach((dot, i) => {
+          dot.classList.toggle("active", i === index);
+          dot.setAttribute("aria-current", i === index ? "true" : "false");
+        });
+
+        current = index;
+      }
+
+      // Build dots
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `Go to service ${i + 1}`);
+        dot.addEventListener("click", () => showSlide(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      prev.addEventListener("click", () => {
+        showSlide((current - 1 + slides.length) % slides.length);
+      });
+
+      next.addEventListener("click", () => {
+        showSlide((current + 1) % slides.length);
+      });
+
+      // Optional: keyboard support
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") prev.click();
+        if (e.key === "ArrowRight") next.click();
+      });
+
+      showSlide(0);
+    });
+  </script>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const dropdown = document.querySelector(".dropdown");
+    const toggle = document.querySelector(".dropdown-toggle");
+    const menu = document.querySelector(".dropdown-menu");
+
+    if (!dropdown || !toggle || !menu) return;
+
+    // Toggle open/close on click
+    toggle.addEventListener("click", (e) => {
+      e.preventDefault();
+      const isOpen = dropdown.classList.toggle("open");
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    // Close when clicking outside
+    document.addEventListener("click", (e) => {
+      if (!dropdown.contains(e.target)) {
+        dropdown.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        dropdown.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Close after clicking a menu link (and allow scroll)
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        dropdown.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      });
+    });
+  });
+</script>
+</head>
+
+<body class="font-4">
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="logo" href="/" aria-label="On-Site Engineering Home">
+        <!-- If you want text logo instead of blank div, put text here -->
+        <!-- On-Site Engineering -->
+      </a>
+
+      <ul class="nav-links">
+        <li class="dropdown">
+          <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
+           Menu
+          </button>
+
+          <ul class="dropdown-menu" aria-label="Menu">
+            <li><a href="/">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="projects">Projects</a></li>
+            <li><a href="contact">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero-banner" id="home">
+      <div class="hero-inner container">
+
+        <!-- LEFT -->
+        <div class="hero-left">
+          <img
+            src="images/logo.png"
+            alt="On-Site Engineering Logo"
+            class="hero-logo"
+            loading="eager"
+          />
+
+          <h1><span class="highlight">On-Site</span> Engineering</h1>
+
+          <p class="hero-tagline"><span class="tag-accent">Precision</span> in Every Project</p>
+
+          <a href="contact.html" class="hero-button">Contact Now</a>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="hero-right">
+          <p>
+            Providing hands-on site engineering, quality, and coordination support to keep complex construction projects moving safely and efficiently.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about-us" id="about">
+      <div class="container about-inner">
+
+        <div class="about-text">
+          <h2>About <span class="highlight-word">Us</span></h2>
+
+          <p>
+            On-Site Engineering provides hands-on site engineering, quality control,
+            and construction support services across commercial and residential projects.
+          </p>
+
+          <p>
+            We focus on ensuring works are built correctly, documented accurately,
+            and delivered efficiently — reducing risk, rework, and delays on site.
+          </p>
+        </div>
+
+        <div class="about-image">
+          <img src="images/about.jpg" alt="Construction site engineering work" loading="lazy" />
+        </div>
+
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+
+        <h2 class="services-heading">Services</h2>
+
+        <div class="services-slider" aria-label="Services slider">
+
+          <button class="slide-arrow left" type="button" aria-label="Previous service">‹</button>
+
+          <div class="slides">
+
+            <!-- SLIDE 1 -->
+            <div class="service-slide active">
+              <div class="service-content">
+                <div class="service-image">
+                  <img src="images/service-supervision.jpg" alt="Site Supervision" loading="lazy" />
+                </div>
+                <div class="service-text">
+                  <h3>Site Supervision <span class="amp">&amp;</span> Technical Support</h3>
+                  <p>
+                    Hands-on site supervision to ensure works are built right the first time,
+                    with clear technical guidance and fast resolution of on-site issues.
+                  </p>
+                  <ul>
+                    <li>Verification against drawings and specifications</li>
+                    <li>Technical support for contractors</li>
+                    <li>Early identification of buildability challenges</li>
+                    <li>Stakeholder coordination</li>
+                    <li>Ongoing quality and safety support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 2 -->
+            <div class="service-slide">
+              <div class="service-content">
+                <div class="service-image">
+                  <img src="images/service-quality.jpg" alt="Quality Control" loading="lazy" />
+                </div>
+                <div class="service-text">
+                  <h3>Quality Control &amp; Inspections</h3>
+                  <p>
+                    Proactive inspections and quality checks to prevent defects,
+                    reduce rework, and maintain compliance.
+                  </p>
+                  <ul>
+                    <li>Inspection and Test Plans (ITPs)</li>
+                    <li>Identification of quality risks</li>
+                    <li>Non-conformance management</li>
+                    <li>Documentation and certification support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 3 -->
+            <div class="service-slide">
+              <div class="service-content">
+                <div class="service-image">
+                  <img src="images/service-coordination.jpg" alt="Services Coordination" loading="lazy" />
+                </div>
+                <div class="service-text">
+                  <h3>Building Services Co-ordination</h3>
+                  <p>
+                    Ensuring services are integrated efficiently to support smooth installation
+                    and coordinated sequencing across trades.
+                  </p>
+                  <ul>
+                    <li>Services layout review</li>
+                    <li>Clash detection and resolution</li>
+                    <li>Shop drawing support</li>
+                    <li>Installation sequencing coordination</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 4 -->
+            <div class="service-slide">
+              <div class="service-content">
+                <div class="service-image">
+                  <img src="images/service-qaqc.jpg" alt="QA QC" loading="lazy" />
+                </div>
+                <div class="service-text">
+                  <h3>Quality Management (QA/QC)</h3>
+                  <p>
+                    Structured systems and defect management to maintain accountability
+                    and project confidence.
+                  </p>
+                  <ul>
+                    <li>QA/QC plan development</li>
+                    <li>Inspection management</li>
+                    <li>Defect tracking</li>
+                    <li>Audit and handover support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- SLIDE 5 -->
+            <div class="service-slide">
+              <div class="service-content">
+                <div class="service-image">
+                  <img src="images/service-admin.jpg" alt="Administrative Support" loading="lazy" />
+                </div>
+                <div class="service-text">
+                  <h3>Administrative Support &amp; Site Management</h3>
+                  <p>
+                    Integrated administration and document control to keep communication
+                    organised and projects on track.
+                  </p>
+                  <ul>
+                    <li>Document control and registers</li>
+                    <li>Meeting coordination</li>
+                    <li>Tracking approvals and responses</li>
+                    <li>Handover documentation support</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <button class="slide-arrow right" type="button" aria-label="Next service">›</button>
+
+        </div>
+
+        <div class="slider-dots" aria-label="Service slide navigation"></div>
+
+      </div>
+    </section>
+
+
+  <section class="projects" id="projects">
+    <div class="container projects-inner">
+
+      <h1 class="projects-heading">Projects</h1>
+      <div class="projects-underline"></div>
+
+      <!-- Project 1 -->
+      <article class="project-card">
+        <div class="project-image">
+          <img src="images/manukau-health-park.jpg" alt="Manukau Health Park" loading="lazy">
+          <div class="project-title-overlay">Manukau Health Park</div>
+        </div>
+
+        <p class="project-description">
+          A $300 million live healthcare expansion and redevelopment project, delivered within an operational
+          clinical environment. The works included the integration of new MRI, operating theatres, renal, and X-ray
+          facilities to support the growing healthcare demands of South Auckland.
+        </p>
+
+        <h3 class="project-subheading">Responsibilities</h3>
+
+        <div class="project-responsibilities">
+          <ul>
+            <li>Site Engineer</li>
+            <li>Quality Engineer</li>
+            <li>Site Supervisor</li>
+          </ul>
+
+          <ul>
+            <li>Services Co-ordinator</li>
+            <li>Document Controller</li>
+            <li>Compliance Management</li>
+          </ul>
+        </div>
+
+        <div class="project-divider"></div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="project-card">
+        <div class="project-image">
+          <!-- Replace this image filename once you upload it -->
+          <img src="images/puhoi-to-warkworth.jpg" alt="Puhoi to Warkworth" loading="lazy">
+          <div class="project-title-overlay">Puhoi to Warkworth</div>
+        </div>
+
+        <p class="project-description">
+          A $700 million transport infrastructure project delivering an 18.5 km four-lane motorway extension as part
+          of the Ara Tūhono programme. The works included multiple reinforced concrete bridge structures, complex
+          earthworks, and staged construction to improve safety and connectivity north of Auckland.
+        </p>
+
+        <h3 class="project-subheading">Responsibilities</h3>
+
+        <div class="project-responsibilities">
+          <ul>
+            <li>Site Engineer</li>
+            <li>Quality Assistance</li>
+          </ul>
+
+          <ul>
+            <li>Document Controller</li>
+            <li>Site Supervisor</li>
+          </ul>
+        </div>
+
+        <div class="project-divider"></div>
+      </article>
+      
+    </div>
+  </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+      <div class="container contact-inner">
+
+        <div class="contact-head">
+          <h2 class="contact-title">Get in Touch</h2>
+          <p class="contact-subtitle">Let me know how I can help you</p>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="firstName">First name <span class="req">*</span></label>
+              <input id="firstName" name="firstName" type="text" required>
+            </div>
+
+            <div class="field">
+              <label for="lastName">Last name</label>
+              <input id="lastName" name="lastName" type="text">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Email <span class="req">*</span></label>
+              <input id="email" name="email" type="email" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="message">Write a message</label>
+              <textarea id="message" name="message" rows="5"></textarea>
+            </div>
+          </div>
+
+          <button class="contact-submit" type="submit">Submit</button>
+        </form>
+
+      </div>
+    </section>
+    
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Atique Taib</p>
+  </footer>
+
+</body>
+</html>
