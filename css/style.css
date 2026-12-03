@@ -913,3 +913,58 @@ ul { margin: 0; padding: 0; }
     max-width: 92%;
   }
 }
+
+/* =========================
+   Contact Form Confirmation
+   ========================= */
+
+.form-success {
+  max-width: 720px;
+  margin: 30px auto 0;
+  padding: 48px 28px;
+  background: var(--light-bg);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.form-success h3 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+
+.form-success p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.form-home-btn {
+  display: inline-block;
+  background: var(--primary);
+  color: #ffffff;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.form-home-btn:hover {
+  background: var(--primary-dark);
+}
+
+.form-error {
+  max-width: 720px;
+  margin: 20px auto 0;
+  padding: 14px;
+  background: #fff2f2;
+  color: #b91c1c;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.contact-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
