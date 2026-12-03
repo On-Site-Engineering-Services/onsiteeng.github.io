@@ -687,7 +687,10 @@ ul { margin: 0; padding: 0; }
 
 @media (max-width: 520px) {
   .nav { height: 76px; }
-  .container { padding: 0 18px; }
+  .container {
+  padding-left: 18px;
+  padding-right: 18px;
+}
 
   
 
