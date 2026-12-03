@@ -91,3 +91,60 @@
       });
     });
   });
+
+// Contact Form Submission
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.querySelector(".contact-form");
+  const success = document.getElementById("form-success");
+  const error = document.getElementById("form-error");
+  const submit = document.querySelector(".contact-submit");
+
+  if (!form || !success || !error || !submit) return;
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    submit.disabled = true;
+    submit.textContent = "Sending...";
+    error.hidden = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: {
+          "Accept": "application/json"
+        }
+      });
+
+      if (response.ok) {
+        form.reset();
+        form.hidden = true;
+        success.hidden = false;
+
+        success.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      } else {
+        error.hidden = false;
+      }
+
+    } catch (err) {
+      error.hidden = false;
+
+    } finally {
+      submit.disabled = false;
+      submit.textContent = "Submit";
+    }
+  });
+
+  const homeButton = success.querySelector(".form-home-btn");
+
+  if (homeButton) {
+    homeButton.addEventListener("click", () => {
+      success.hidden = true;
+      form.hidden = false;
+    });
+  }
+});
