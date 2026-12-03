@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:wght@400;600;700&family=Raleway:wght@400;600;700;800&family=Nunito+Sans:wght@400;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="css/style.css" />
 
@@ -357,30 +357,30 @@
           <p class="contact-subtitle">Get in touch to discuss how we can support your next project.</p>
         </div>
 
-        <form class="contact-form" action="#" method="post">
+        <form class="contact-form" action="https://formspree.io/f/mzegpbvp" method="POST">
           <div class="form-row two-col">
             <div class="field">
               <label for="firstName">First name <span class="req">*</span></label>
-              <input id="firstName" name="firstName" type="text" required>
+              <input id="firstName" name="firstName" type="text" autocomplete="given-name" required>
             </div>
 
             <div class="field">
               <label for="lastName">Last name</label>
-              <input id="lastName" name="lastName" type="text">
+              <input id="lastName" name="lastName" type="text" autocomplete="family-name">
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
               <label for="email">Email <span class="req">*</span></label>
-              <input id="email" name="email" type="email" required>
+              <input id="email" name="email" type="email" autocomplete="email" required>
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="message">Write a message</label>
-              <textarea id="message" name="message" rows="5"></textarea>
+              <label for="message">Write a message <span class="req">*</span></label>
+              <textarea id="message" name="message" rows="5" required></textarea>
             </div>
           </div>
 
