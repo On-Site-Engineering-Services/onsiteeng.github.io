@@ -30,31 +30,53 @@
 
 <body class="font-4">
 
-  <header class="site-header">
-    <nav class="nav container" aria-label="Primary">
-      <a class="logo" href="#home" aria-label="On-Site Engineering Home">
-        <!-- If you want text logo instead of blank div, put text here -->
-        <!-- On-Site Engineering -->
-      </a>
+  <!-- ==================== HEADER ==================== -->
 
-      <ul class="nav-links">
-        <li class="dropdown">
-          <button class="dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false">
-           Menu
-          </button>
+<header class="site-header">
+  <nav class="nav container" aria-label="Primary navigation">
 
-          <ul class="dropdown-menu" aria-label="Menu">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </li>
+    <!-- Company Branding -->
+    <a class="logo" href="#home" aria-label="On-Site Engineering Home">
+      <span class="brand-name">ON-SITE</span>
+      <span class="brand-subtitle">ENGINEERING</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="desktop-nav">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact" class="nav-contact-btn">Contact Us</a></li>
+    </ul>
+
+    <!-- Mobile Navigation -->
+    <div class="dropdown mobile-nav">
+
+      <button class="dropdown-toggle"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-controls="mobile-menu"
+              aria-expanded="false">
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+        <span class="hamburger"></span>
+      </button>
+
+      <ul class="dropdown-menu" id="mobile-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact Us</a></li>
       </ul>
-    </nav>
-  </header>
 
+    </div>
+
+  </nav>
+</header>
+
+<!-- ==================== END HEADER ==================== -->
   <main>
 
   
