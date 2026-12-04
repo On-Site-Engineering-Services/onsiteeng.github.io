@@ -161,6 +161,7 @@ $('.form-home-btn').addEventListener('click', () => {
    3. INTERACTIVE PROJECT LIFECYCLE
    ================================================== */
 
+
 const stages = {
 
   planning: {
@@ -170,18 +171,23 @@ const stages = {
     options: [
 
       [
-        'Construction Readiness',
-        'Technical reviews and preparation before construction begins.'
+        'Construction Planning',
+        'Construction methodologies, sequencing, work package planning and site readiness.'
       ],
 
       [
-        'QA Planning',
-        'Prepare inspection plans and documentation within your existing quality systems.'
+        'Quality Management Planning',
+        'Quality plans, ITPs, inspection requirements and QA processes.'
       ],
 
       [
         'Technical Coordination',
-        'Coordinate technical requirements and construction interfaces.'
+        'Drawing reviews, technical requirements, construction interfaces and buildability coordination.'
+      ],
+
+      [
+        'Communication & Stakeholder Planning',
+        'Communication plans, stakeholder engagement, disruption planning and reporting processes.'
       ]
 
     ]
@@ -196,23 +202,23 @@ const stages = {
     options: [
 
       [
-        'Site Engineering & Supervision',
-        'Hands-on engineering and supervision integrated into your existing project team.'
+        'Construction Execution & Management',
+        'Work package delivery, subcontractor management, construction sequencing and progress monitoring.'
       ],
 
       [
-        'Quality & Compliance',
-        'Inspections, ITPs, quality documentation and compliance tracking.'
+        'Site Engineering & Technical Support',
+        'On-site engineering, technical problem-solving, RFIs and installation coordination.'
+      ],
+
+      [
+        'Quality Management & Inspections',
+        'QA system administration, inspections, ITPs, NCRs and quality reporting.'
       ],
 
       [
         'Building Services Coordination',
-        'Multidisciplinary building services coordination and practical technical support.'
-      ],
-
-      [
-        'Additional Site Resources',
-        'Flexible engineering resources during staff absences or periods of increased workload.'
+        'Multidisciplinary services coordination, installation management and interface resolution.'
       ]
 
     ]
@@ -227,18 +233,23 @@ const stages = {
     options: [
 
       [
-        'Commissioning Coordination',
-        'Coordinate commissioning activities and track outstanding requirements.'
+        'Commissioning Management',
+        'Commissioning programmes, progress monitoring, coordination and reporting.'
       ],
 
       [
         'Testing & Witnessing',
-        'Support testing, witnessing and verification activities across construction disciplines.'
+        'Functional testing coordination, consultant witnessing and verification.'
       ],
 
       [
-        'Services Integration',
-        'Coordinate interfaces between mechanical, electrical and other building services.'
+        'Systems Integration',
+        'Multidisciplinary system interfaces, integrated testing and fine-tuning.'
+      ],
+
+      [
+        'Client & Operator Training',
+        'Training coordination, stakeholder communication and completion records.'
       ]
 
     ]
@@ -254,17 +265,22 @@ const stages = {
 
       [
         'Defect Management',
-        'Coordinate outstanding defects, remedial works and close-out activities.'
+        'Defect tracking, remedial works and consultant comment close-out.'
       ],
 
       [
-        'Compliance & Documentation',
-        'Support O&M manuals, as-built documentation and compliance deliverables.'
+        'Regulatory Compliance',
+        'Council inspections, CPU and CCC coordination.'
+      ],
+
+      [
+        'Handover Documentation',
+        'O&M manuals, as-built drawings, producer statements and warranties.'
       ],
 
       [
         'Project Close-out',
-        'Progress outstanding project requirements towards completion and handover.'
+        'Outstanding deliverables, completion tracking and client handover management.'
       ]
 
     ]
@@ -272,6 +288,7 @@ const stages = {
   }
 
 };
+
 
 
 /* Project lifecycle elements */
