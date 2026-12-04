@@ -985,11 +985,20 @@ ul { margin: 0; padding: 0; }
 
 .about-slogan {
   font-family: "Playfair Display", serif;
-  font-size: clamp(20px, 2.5vw, 30px);
-  font-weight: 600;
-  color: var(--primary);
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 500;
+  color: #1f3a5f;
   line-height: 1.4;
   margin: 0 0 24px;
+}
+
+.about-slogan::after {
+  content: "";
+  display: block;
+  width: 45px;
+  height: 3px;
+  background: #287fd0;
+  margin-top: 16px;
 }
 
 .about-us {
