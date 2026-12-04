@@ -649,7 +649,7 @@ const services = {
 
     tasks: [
 
-      'Administration of existing QA systems',
+      'Development and administration of QA systems',
       'Inspection and test plans',
       'Quality inspections and documentation',
       'Defect and non-conformance management'
@@ -678,7 +678,7 @@ const services = {
 
     experience:
 
-      'Coordination experience across seven building services disciplines: electrical, mechanical, fire, hydraulics, nurse call, security and data, including two new substations and one upgrade.'
+      'Coordination experience across seven building services disciplines: electrical, mechanical, fire, hydraulics, nurse call, security and data, including two new critical infrastructure substations.'
 
   },
 
@@ -691,8 +691,8 @@ const services = {
 
       'Commissioning planning and tracking',
       'Testing and witnessing coordination',
-      'Systems fine-tuning support',
-      'Commissioning defect close-out'
+      'Commissioning defect close-out',
+      'Systems fine-tuning support'
 
     ],
 
@@ -709,9 +709,9 @@ const services = {
 
     tasks: [
 
-      'CPU and CCC coordination',
       'Council inspection coordination',
       'O&M and as-built documentation',
+      'CPU and CCC coordination',
       'Client handover support'
 
     ],
