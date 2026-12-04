@@ -82,46 +82,203 @@
   
 <!-- ==================== HERO SECTION ==================== -->
 
+<!-- ==================== HERO SECTION ==================== -->
+
 <section class="hero-banner" id="home">
 
   <div class="hero-inner container">
 
+    <!-- Main Hero Content -->
+
     <div class="hero-content">
 
-      <img
-        src="images/logo.png"
-        alt="On-Site Engineering Logo"
-        class="hero-logo"
-      >
-
       <span class="hero-location">
-        Auckland, New Zealand
+        Construction &amp; Engineering Support
       </span>
 
       <h1 class="hero-title">
-        On-Site<br>
-        Engineering
+        The Right Expertise.<br>
+        When You Need It.
       </h1>
 
       <p class="hero-tagline">
-        <span class="tag-accent">Precision</span>
-        in Every Project.
+        <span class="tag-accent">On site.</span>
+        When you need us.
       </p>
 
       <p class="hero-description">
-        Providing hands-on site engineering, quality,
-        and coordination support to keep complex
-        construction projects moving safely and efficiently.
+        Flexible engineering and construction support for main
+        contractors. Providing practical expertise and additional
+        resources across every stage of project delivery,
+        from planning through to handover.
       </p>
 
       <div class="hero-actions">
 
-        <a href="#services" class="hero-btn hero-btn-primary">
+        <a href="#services"
+           class="hero-btn hero-btn-primary">
           Our Services <span>&rarr;</span>
         </a>
 
-        <a href="#contact" class="hero-btn hero-btn-secondary">
-          Contact Us
+        <a href="#contact"
+           class="hero-btn hero-btn-secondary">
+          Discuss Your Project
+        </a>
+
+      </div>
+
+    </div>
+
+    <!-- Technical Graphic -->
+
+    <div class="hero-technical" aria-hidden="true">
+
+      <svg viewBox="0 0 400 300"
+           class="technical-drawing">
+
+        <g class="technical-lines">
+
+          <path d="M50 110 L220 30 L350 100
+                   L180 180 Z"/>
+
+          <path d="M50 110 V220 L180 290
+                   V180"/>
+
+          <path d="M180 290 L350 210 V100"/>
+
+          <path d="M220 30 V140 L350 210"/>
+
+          <path d="M50 220 L220 140"/>
+
+          <path d="M50 165 L180 235 L350 155"/>
+
+          <path d="M115 80 V255"/>
+
+          <path d="M265 140 V250"/>
+
+        </g>
+
+        <g class="technical-points">
+          <circle cx="220" cy="30" r="5"/>
+          <circle cx="350" cy="155" r="5"/>
+          <circle cx="180" cy="235" r="5"/>
+        </g>
+
+      </svg>
+
+      <span class="technical-label technical-label-top">
+        Technical Coordination
+      </span>
+
+      <span class="technical-label technical-label-middle">
+        Construction Support
+      </span>
+
+      <span class="technical-label technical-label-bottom">
+        Quality &amp; Compliance
+      </span>
+
+    </div>
+
+    <!-- Interactive Project Support Selector -->
+
+    <div class="hero-project-panel"
+         id="project-support">
+
+      <p class="panel-eyebrow">
+        Supporting your project at every stage
+      </p>
+
+      <!-- Project Lifecycle -->
+
+      <div class="lifecycle-nav"
+           role="group"
+           aria-label="Select your project stage">
+
+        <button type="button"
+                class="lifecycle-step"
+                data-stage="planning"
+                aria-pressed="false">
+          <span class="stage-number">01</span>
+          <span class="stage-name">Planning</span>
+        </button>
+
+        <button type="button"
+                class="lifecycle-step active"
+                data-stage="construction"
+                aria-pressed="true">
+          <span class="stage-number">02</span>
+          <span class="stage-name">Construction</span>
+        </button>
+
+        <button type="button"
+                class="lifecycle-step"
+                data-stage="commissioning"
+                aria-pressed="false">
+          <span class="stage-number">03</span>
+          <span class="stage-name">Commissioning</span>
+        </button>
+
+        <button type="button"
+                class="lifecycle-step"
+                data-stage="handover"
+                aria-pressed="false">
+          <span class="stage-number">04</span>
+          <span class="stage-name">Handover</span>
+        </button>
+
+      </div>
+
+      <!-- Contractor Requirements -->
+
+      <div class="project-requirements">
+
+        <h2 class="requirements-heading">
+          What does your project need?
+        </h2>
+
+        <div class="requirement-options"
+             id="requirement-options"
+             role="group"
+             aria-label="Select support requirement">
+
+          <button type="button"
+                  class="requirement-option active"
+                  aria-pressed="true">
+            Site Engineering &amp; Supervision
+          </button>
+
+          <button type="button"
+                  class="requirement-option"
+                  aria-pressed="false">
+            Quality &amp; Compliance
+          </button>
+
+          <button type="button"
+                  class="requirement-option"
+                  aria-pressed="false">
+            Building Services Coordination
+          </button>
+
+          <button type="button"
+                  class="requirement-option"
+                  aria-pressed="false">
+            Additional Site Resources
+          </button>
+
+        </div>
+
+        <p class="requirement-description"
+           id="requirement-description"
+           aria-live="polite">
+          Hands-on engineering and supervision integrated
+          into your existing project team.
+        </p>
+
+        <a href="#contact"
+           class="requirements-submit"
+           id="requirements-submit">
+          Discuss Your Requirements &rarr;
         </a>
 
       </div>
@@ -130,16 +287,24 @@
 
   </div>
 
-  <a href="#about" class="hero-scroll" aria-label="Scroll to About Us">
+  <!-- Scroll Indicator -->
+
+  <a href="#about"
+     class="hero-scroll"
+     aria-label="Scroll to About Us">
+
     <span>Explore</span>
     <span class="hero-scroll-arrow">&darr;</span>
+
   </a>
 
 </section>
 
-<!-- ==================== END HERO SECTION ==================== -->
+<!-- ==================== END HERO ==================== -->
 
-
+<p class="about-slogan">
+  Precision in Every Project.
+</p>
     <section class="about-us" id="about">
       <div class="container about-inner">
 
