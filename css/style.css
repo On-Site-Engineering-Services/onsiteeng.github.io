@@ -21,3 +21,144 @@
   font-family: var(--body);
   font-weight: 600;
 }
+
+
+/* ==================================================
+   PROJECT LIFECYCLE - MULTIPLE SELECTIONS
+   ================================================== */
+
+/* Replace circular indicators with checkboxes */
+
+.requirement-option::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 1px solid #91abc4;
+  border-radius: 3px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+
+.requirement-option.active::before {
+  content: "\2713";
+  background: var(--bright);
+  border-color: var(--bright);
+  color: var(--dark);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+
+/* Stage selection counters */
+
+.stage-count {
+  font-size: 11px;
+  color: #8fc5ff;
+  min-height: 17px;
+}
+
+
+/* Selection summary */
+
+.selection-summary {
+  margin: 16px 0;
+  border-top: 1px solid #a0c2e533;
+  padding-top: 14px;
+}
+
+.selection-summary-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: #b8cde1;
+  font-size: 13px;
+}
+
+#clear-requirements {
+  background: transparent;
+  border: 0;
+  color: #8fc5ff;
+  font-size: 13px;
+  padding: 5px;
+}
+
+#clear-requirements:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#clear-requirements:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+
+/* Selected requirements list */
+
+#selected-requirements-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.selected-stage-group {
+  background: #ffffff08;
+  border: 1px solid #a0c2e533;
+  border-radius: 5px;
+  padding: 12px 15px;
+}
+
+.selected-stage-group strong {
+  display: block;
+  color: #8fc5ff;
+  font-size: 12px;
+  margin-bottom: 7px;
+}
+
+.selected-requirement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d4e2ef;
+  font-size: 13px;
+  padding: 3px 0;
+}
+
+.selected-requirement button {
+  background: transparent;
+  border: 0;
+  color: #b8cde1;
+  font-size: 20px;
+  line-height: 1;
+  padding: 4px;
+}
+
+.selected-requirement button:hover {
+  color: #ffffff;
+}
+
+
+/* Disabled enquiry button */
+
+#requirements-submit.disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* Mobile layout */
+
+@media (max-width: 650px) {
+
+  #selected-requirements-list {
+    grid-template-columns: 1fr;
+  }
+
+}
+
