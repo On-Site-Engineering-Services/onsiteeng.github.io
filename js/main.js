@@ -483,4 +483,226 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+// =========================
+// About Us - Engagement Models
+// =========================
 
+document.addEventListener("DOMContentLoaded", () => {
+
+  const section =
+    document.getElementById("engagement-models");
+
+  if (!section) return;
+
+  const cards =
+    section.querySelectorAll(".engagement-card");
+
+  const details =
+    document.getElementById("engagement-details");
+
+  const title =
+    document.getElementById("engagement-title");
+
+  const description =
+    document.getElementById("engagement-description");
+
+  const examples =
+    document.getElementById("engagement-examples");
+
+  const contactButton =
+    document.getElementById("engagement-contact");
+
+  if (
+    !cards.length ||
+    !details ||
+    !title ||
+    !description ||
+    !examples ||
+    !contactButton
+  ) return;
+
+
+  // Available engagement models
+
+  const engagementModels = {
+
+    "short-term": {
+
+      title: "Short-Term Support",
+
+      description:
+        "Temporary engineering and site support during " +
+        "staff absences, peak workloads or critical " +
+        "construction activities.",
+
+      examples: [
+        "Staff leave coverage",
+        "Peak workload support",
+        "Temporary site supervision"
+      ]
+
+    },
+
+    "work-package": {
+
+      title: "Work Package Support",
+
+      description:
+        "Take ownership of an agreed package of " +
+        "construction support responsibilities, with " +
+        "clearly defined scope and deliverables.",
+
+      examples: [
+        "QA and inspection packages",
+        "Commissioning coordination",
+        "Handover documentation"
+      ]
+
+    },
+
+    "ongoing": {
+
+      title: "Ongoing Project Support",
+
+      description:
+        "Provide consistent engineering and construction " +
+        "support over an agreed period, integrating into " +
+        "your existing project delivery team.",
+
+      examples: [
+        "Site engineering support",
+        "Quality management",
+        "Building services coordination"
+      ]
+
+    }
+
+  };
+
+
+  // Default engagement model
+
+  let selectedModel = "short-term";
+
+
+  // Update selected engagement model
+
+  function selectEngagement(model) {
+
+    if (!engagementModels[model]) return;
+
+    selectedModel = model;
+
+    const data = engagementModels[model];
+
+
+    // Update active cards
+
+    cards.forEach((card) => {
+
+      const isActive =
+        card.dataset.engagement === model;
+
+      card.classList.toggle(
+        "active",
+        isActive
+      );
+
+      card.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
+
+    });
+
+
+    // Update engagement details
+
+    title.textContent = data.title;
+
+    description.textContent = data.description;
+
+    examples.replaceChildren();
+
+    data.examples.forEach((example) => {
+
+      const item = document.createElement("li");
+
+      item.textContent = example;
+
+      examples.appendChild(item);
+
+    });
+
+
+    // Restart transition animation
+
+    details.classList.remove("is-updating");
+
+    void details.offsetWidth;
+
+    details.classList.add("is-updating");
+
+  }
+
+
+  // Engagement card click events
+
+  cards.forEach((card) => {
+
+    card.addEventListener("click", () => {
+
+      selectEngagement(
+        card.dataset.engagement
+      );
+
+    });
+
+  });
+
+
+  // Populate contact form
+
+  contactButton.addEventListener("click", () => {
+
+    const form =
+      document.querySelector(".contact-form");
+
+    const success =
+      document.getElementById("form-success");
+
+    if (!form) return;
+
+    form.hidden = false;
+
+    if (success) {
+      success.hidden = true;
+    }
+
+    const messageField =
+      form.querySelector("textarea");
+
+    if (!messageField) return;
+
+    const data =
+      engagementModels[selectedModel];
+
+    const existingMessage =
+      messageField.value
+        .replace(/^Engagement model: [^\n]*(?:\n|$)/gm, "")
+        .trim();
+
+    messageField.value =
+      "Engagement model: " +
+      data.title +
+      "\n\n" +
+      existingMessage;
+
+  });
+
+
+  // Initialise engagement section
+
+  selectEngagement("short-term");
+
+});
