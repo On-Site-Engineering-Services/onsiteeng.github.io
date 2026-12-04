@@ -291,32 +291,208 @@ const stages = {
 
 
 
-/* Project lifecycle elements */
+
+/* ==================================================
+   PROJECT LIFECYCLE - MULTIPLE SELECTIONS
+   ================================================== */
 
 const stageButtons = $$('.lifecycle-step');
 const options = $('#requirement-options');
+const description = $('#requirement-description');
+const requirementsSubmit = $('#requirements-submit');
 
 let currentStage = 'construction';
-let currentRequirement = 0;
 
 
-/* Update selected requirement */
+/* Store selections independently for each stage */
 
-function selectRequirement(index) {
+const selectedRequirements = {
 
-  currentRequirement = index;
+  planning: new Set(),
+  construction: new Set(),
+  commissioning: new Set(),
+  handover: new Set()
 
-  const buttons = [...options.children];
+};
 
-  activate(buttons, buttons[index]);
 
-  $('#requirement-description').textContent =
-    stages[currentStage].options[index][1];
+/* Create selection summary */
+
+const selectionSummary = document.createElement('div');
+
+selectionSummary.className = 'selection-summary';
+
+selectionSummary.innerHTML = `
+  <div class="selection-summary-header">
+    <span id="selection-count"></span>
+    <button type="button" id="clear-requirements">
+      Clear all
+    </button>
+  </div>
+  <div id="selected-requirements-list"></div>
+`;
+
+requirementsSubmit.before(selectionSummary);
+
+
+/* Count selected requirements */
+
+function totalSelected() {
+
+  return Object.values(selectedRequirements)
+    .reduce((total, items) => total + items.size, 0);
 
 }
 
 
-/* Update selected project stage */
+/* Update selection summary */
+
+function updateSummary() {
+
+  const total = totalSelected();
+
+  $('#selection-count').textContent =
+    `${total} support requirement${total === 1 ? '' : 's'} selected`;
+
+  $('#clear-requirements').disabled = total === 0;
+
+  requirementsSubmit.textContent = total
+    ? `Discuss Your Requirements (${total}) →`
+    : 'Discuss Your Requirements →';
+
+  requirementsSubmit.classList.toggle(
+    'disabled',
+    total === 0
+  );
+
+  requirementsSubmit.setAttribute(
+    'aria-disabled',
+    String(total === 0)
+  );
+
+
+  /* Update selection counts for each stage */
+
+  stageButtons.forEach(button => {
+
+    const stage = button.dataset.stage;
+    const count = selectedRequirements[stage].size;
+
+    let counter = button.querySelector('.stage-count');
+
+    if (!counter) {
+
+      counter = document.createElement('span');
+      counter.className = 'stage-count';
+
+      button.appendChild(counter);
+
+    }
+
+    counter.textContent = count
+      ? `${count} selected`
+      : '';
+
+  });
+
+
+  /* Display selected requirements by stage */
+
+  const list = $('#selected-requirements-list');
+
+  list.replaceChildren();
+
+  Object.entries(stages).forEach(([key, stage]) => {
+
+    if (!selectedRequirements[key].size) return;
+
+    const group = document.createElement('div');
+    group.className = 'selected-stage-group';
+
+    const heading = document.createElement('strong');
+
+    heading.textContent = stage.label;
+
+    group.appendChild(heading);
+
+    stage.options.forEach(([name], index) => {
+
+      if (!selectedRequirements[key].has(index)) return;
+
+      const item = document.createElement('div');
+      item.className = 'selected-requirement';
+
+      const label = document.createElement('span');
+      label.textContent = name;
+
+      const remove = document.createElement('button');
+
+      remove.type = 'button';
+      remove.textContent = '×';
+
+      remove.setAttribute(
+        'aria-label',
+        `Remove ${name}`
+      );
+
+      remove.addEventListener('click', () => {
+
+        selectedRequirements[key].delete(index);
+
+        selectStage(currentStage);
+
+      });
+
+      item.append(label, remove);
+
+      group.appendChild(item);
+
+    });
+
+    list.appendChild(group);
+
+  });
+
+  list.hidden = total === 0;
+
+}
+
+
+/* Select or deselect a requirement */
+
+function toggleRequirement(index, button) {
+
+  const selected = selectedRequirements[currentStage];
+
+  if (selected.has(index)) {
+
+    selected.delete(index);
+
+  } else {
+
+    selected.add(index);
+
+  }
+
+  const active = selected.has(index);
+
+  button.classList.toggle('active', active);
+
+  button.setAttribute(
+    'aria-pressed',
+    String(active)
+  );
+
+  description.textContent = active
+    ? stages[currentStage].options[index][1]
+    : 'Select all applicable support requirements.';
+
+  updateSummary();
+
+}
+
+
+/* Switch between project stages */
 
 function selectStage(stage) {
 
@@ -335,12 +511,26 @@ function selectStage(stage) {
 
       const button = document.createElement('button');
 
+      const active =
+        selectedRequirements[stage].has(index);
+
       button.type = 'button';
+
       button.className = 'requirement-option';
+
       button.textContent = name;
 
+      button.classList.toggle('active', active);
+
+      button.setAttribute(
+        'aria-pressed',
+        String(active)
+      );
+
       button.addEventListener('click', () => {
-        selectRequirement(index);
+
+        toggleRequirement(index, button);
+
       });
 
       return button;
@@ -349,7 +539,10 @@ function selectStage(stage) {
 
   );
 
-  selectRequirement(0);
+  description.textContent =
+    'Select all applicable support requirements.';
+
+  updateSummary();
 
 }
 
@@ -359,20 +552,60 @@ function selectStage(stage) {
 stageButtons.forEach(button => {
 
   button.addEventListener('click', () => {
+
     selectStage(button.dataset.stage);
+
   });
 
 });
 
 
-/* Populate contact form with selected requirements */
+/* Clear all selections */
 
-$('#requirements-submit').addEventListener('click', () => {
+$('#clear-requirements').addEventListener('click', () => {
 
-  prefill(
-    `Project stage: ${stages[currentStage].label}\n` +
-    `Support required: ${stages[currentStage].options[currentRequirement][0]}`
-  );
+  Object.values(selectedRequirements).forEach(items => {
+
+    items.clear();
+
+  });
+
+  selectStage(currentStage);
+
+});
+
+
+/* Populate contact form with all selections */
+
+requirementsSubmit.addEventListener('click', e => {
+
+  if (!totalSelected()) {
+
+    e.preventDefault();
+
+    return;
+
+  }
+
+  const groups = Object.entries(stages)
+
+    .filter(([key]) => selectedRequirements[key].size)
+
+    .map(([key, stage]) => {
+
+      const items = stage.options
+
+        .filter((_, index) =>
+          selectedRequirements[key].has(index)
+        )
+
+        .map(([name]) => `- ${name}`);
+
+      return `${stage.label}:\n${items.join('\n')}`;
+
+    });
+
+  prefill(groups.join('\n\n'));
 
 });
 
@@ -380,6 +613,7 @@ $('#requirements-submit').addEventListener('click', () => {
 /* Initialise project lifecycle */
 
 selectStage(currentStage);
+
 
 
 /* ==================================================
