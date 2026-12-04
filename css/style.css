@@ -14,3 +14,10 @@
 @media(max-width:900px){html{scroll-padding-top:86px}.nav{height:76px}.desktop-nav{display:none}.mobile-nav{display:block}.logo{grid-template-columns:42px auto;column-gap:10px}.logo:before{width:42px;height:42px}.brand-name,.brand-subtitle{font-size:20px}.hero-inner{grid-template-columns:1fr;padding-block:36px 28px}.hero-technical{display:none}.hero-banner{background-position:center}.expertise-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:15px}.service-detail{padding:20px}.service-choice{padding:11px;font-size:13px}.contact-inner{gap:25px}}
 @media(max-width:650px){.container{padding-inline:18px}.hero-content h1{font-size:clamp(32px,8.5vw,45px)}.hero-description{font-size:14px}.hero-project-panel{padding:17px 13px}.lifecycle-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.lifecycle-nav:before{display:none}.requirement-options{grid-template-columns:1fr}.hero-actions .button{flex:1 1 100%}.project-requirements .button{width:100%;text-align:center}.expertise{padding:38px 0 30px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 0}.metrics>div:nth-child(2){border:0}.expertise-layout,.contact-inner{grid-template-columns:1fr}.service-menu{gap:5px}.service-choice{min-height:44px}.service-detail{padding:20px}.contact{padding:35px 0}.two-col{grid-template-columns:1fr}.contact-submit{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Expertise & Services - Heading Typography */
+
+.service-detail h3 {
+  font-family: var(--body);
+  font-weight: 600;
+}
