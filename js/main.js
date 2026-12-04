@@ -148,3 +148,339 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
+
+// =========================
+// Interactive Project Support Selector
+// =========================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const panel = document.getElementById("project-support");
+
+  if (!panel) return;
+
+  const stageButtons =
+    panel.querySelectorAll(".lifecycle-step");
+
+  const optionsContainer =
+    document.getElementById("requirement-options");
+
+  const description =
+    document.getElementById("requirement-description");
+
+  const enquiryButton =
+    document.getElementById("requirements-submit");
+
+  if (
+    !stageButtons.length ||
+    !optionsContainer ||
+    !description ||
+    !enquiryButton
+  ) return;
+
+
+  // Project stages and available support services
+
+  const projectStages = {
+
+    planning: {
+
+      label: "Planning",
+
+      services: [
+
+        {
+          name: "Construction Readiness",
+          description:
+            "Technical reviews and preparation before construction begins."
+        },
+
+        {
+          name: "QA Planning",
+          description:
+            "Develop inspection plans, quality processes and supporting documentation."
+        },
+
+        {
+          name: "Technical Coordination",
+          description:
+            "Coordinate technical requirements and construction interfaces."
+        }
+
+      ]
+
+    },
+
+    construction: {
+
+      label: "Construction",
+
+      services: [
+
+        {
+          name: "Site Engineering & Supervision",
+          description:
+            "Hands-on engineering and supervision integrated into your existing project team."
+        },
+
+        {
+          name: "Quality & Compliance",
+          description:
+            "Inspections, ITPs, quality documentation and compliance tracking."
+        },
+
+        {
+          name: "Building Services Coordination",
+          description:
+            "Multidisciplinary building services coordination and practical technical support."
+        },
+
+        {
+          name: "Additional Site Resources",
+          description:
+            "Flexible engineering resources during staff absences or periods of increased workload."
+        }
+
+      ]
+
+    },
+
+    commissioning: {
+
+      label: "Commissioning",
+
+      services: [
+
+        {
+          name: "Commissioning Coordination",
+          description:
+            "Coordinate commissioning activities and track outstanding requirements."
+        },
+
+        {
+          name: "Testing & Witnessing",
+          description:
+            "Support testing, witnessing and verification activities across construction disciplines."
+        },
+
+        {
+          name: "Services Integration",
+          description:
+            "Coordinate interfaces between mechanical, electrical and other building services."
+        }
+
+      ]
+
+    },
+
+    handover: {
+
+      label: "Handover",
+
+      services: [
+
+        {
+          name: "Defect Management",
+          description:
+            "Coordinate outstanding defects, remedial works and close-out activities."
+        },
+
+        {
+          name: "Compliance & Documentation",
+          description:
+            "Support O&M manuals, as-built documentation and compliance deliverables."
+        },
+
+        {
+          name: "Project Close-out",
+          description:
+            "Progress outstanding project requirements towards completion and handover."
+        }
+
+      ]
+
+    }
+
+  };
+
+
+  // Default selection
+
+  let currentStage = "construction";
+  let currentRequirement = 0;
+
+
+  // Update selected requirement
+
+  function selectRequirement(index) {
+
+    const services =
+      projectStages[currentStage].services;
+
+    if (!services[index]) return;
+
+    currentRequirement = index;
+
+    const requirementButtons =
+      optionsContainer.querySelectorAll(
+        ".requirement-option"
+      );
+
+    requirementButtons.forEach((button, i) => {
+
+      const isActive = i === index;
+
+      button.classList.toggle(
+        "active",
+        isActive
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
+
+    });
+
+    description.textContent =
+      services[index].description;
+
+  }
+
+
+  // Display services for selected project stage
+
+  function selectStage(stage) {
+
+    if (!projectStages[stage]) return;
+
+    currentStage = stage;
+    currentRequirement = 0;
+
+    stageButtons.forEach((button) => {
+
+      const isActive =
+        button.dataset.stage === stage;
+
+      button.classList.toggle(
+        "active",
+        isActive
+      );
+
+      button.setAttribute(
+        "aria-pressed",
+        String(isActive)
+      );
+
+    });
+
+    optionsContainer.replaceChildren();
+
+    projectStages[stage].services.forEach(
+      (service, index) => {
+
+        const button =
+          document.createElement("button");
+
+        button.type = "button";
+
+        button.className =
+          "requirement-option";
+
+        button.textContent =
+          service.name;
+
+        button.setAttribute(
+          "aria-pressed",
+          "false"
+        );
+
+        button.addEventListener("click", () => {
+
+          selectRequirement(index);
+
+        });
+
+        optionsContainer.appendChild(button);
+
+      }
+    );
+
+    selectRequirement(0);
+
+  }
+
+
+  // Project stage buttons
+
+  stageButtons.forEach((button) => {
+
+    button.addEventListener("click", () => {
+
+      selectStage(button.dataset.stage);
+
+    });
+
+  });
+
+
+  // Populate the contact form
+
+  enquiryButton.addEventListener("click", () => {
+
+    const form =
+      document.querySelector(".contact-form");
+
+    const success =
+      document.getElementById("form-success");
+
+    if (!form) return;
+
+    // Restore form if a previous enquiry was submitted
+
+    form.hidden = false;
+
+    if (success) {
+      success.hidden = true;
+    }
+
+    const messageField =
+      form.querySelector("textarea");
+
+    if (!messageField) return;
+
+    const selectedStage =
+      projectStages[currentStage];
+
+    const selectedService =
+      selectedStage.services[currentRequirement];
+
+    const enquiryText =
+      "Project stage: " + selectedStage.label +
+      "\nSupport required: " + selectedService.name;
+
+    // Preserve any message already entered by the visitor
+
+    const existingMessage =
+      messageField.value
+        .replace(
+          /^Project stage: [^\n]*\nSupport required: [^\n]*(?:\n\n)?/,
+          ""
+        )
+        .trim();
+
+    messageField.value =
+      enquiryText +
+      "\n\n" +
+      existingMessage;
+
+  });
+
+
+  // Initialise the project selector
+
+  selectStage("construction");
+
+});
+
+
