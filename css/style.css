@@ -1021,6 +1021,14 @@ ul { margin: 0; padding: 0; }
   margin-bottom: 20px;
 }
 
+.about-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(16px, 2vw, 32px);
+  margin-bottom: 24px;
+}
+
 .about-heading {
   font-family: "Playfair Display", serif;
   font-size: clamp(34px, 3.3vw, 60px);
@@ -1028,13 +1036,21 @@ ul { margin: 0; padding: 0; }
   line-height: 1.2;
   letter-spacing: -0.8px;
   color: #1f3a5f;
-  margin: 0 0 24px;
+  margin: 0;
+  min-width: 0;
 }
 
 .about-heading span {
   color: #287fd0;
 }
 
+.about-team-icon {
+  display: block;
+  width: clamp(65px, 6.5vw, 100px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
 .about-heading-line {
   width: 55px;
   height: 3px;
@@ -1051,14 +1067,32 @@ ul { margin: 0; padding: 0; }
 }
 
 .about-slogan {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
   font-family: "Playfair Display", serif;
   font-size: clamp(19px, 1.6vw, 26px);
   font-weight: 600;
   font-style: italic;
+  line-height: 1.4;
   color: #1f3a5f;
+
   border-left: 3px solid #287fd0;
   padding-left: 18px;
   margin: 30px 0 0;
+}
+
+.about-precision-icon {
+  display: block;
+  width: clamp(28px, 2.5vw, 36px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
+
+.about-slogan span {
+  display: block;
 }
 
 
@@ -2041,3 +2075,35 @@ ul { margin: 0; padding: 0; }
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* =========================
+   About Us - Responsive Icons
+   ========================= */
+
+@media (max-width: 600px) {
+
+  .about-heading-row {
+    gap: 12px;
+  }
+
+  .about-heading-row .about-heading {
+    font-size: clamp(23px, 6vw, 36px);
+  }
+
+  .about-team-icon {
+    width: clamp(42px, 12vw, 60px);
+  }
+
+  .about-slogan {
+    gap: 10px;
+    padding-left: 12px;
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+
+  .about-precision-icon {
+    width: 28px;
+  }
+
+}
+
+
