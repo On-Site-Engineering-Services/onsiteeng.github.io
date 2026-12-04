@@ -1,708 +1,609 @@
-// On-Site Engineering - Main JavaScript
 
- 
-    document.addEventListener("DOMContentLoaded", function () {
-      const slides = document.querySelectorAll(".service-slide");
-      const dotsContainer = document.querySelector(".slider-dots");
-      const prev = document.querySelector(".slide-arrow.left");
-      const next = document.querySelector(".slide-arrow.right");
+/* ==================================================
+   ON-SITE ENGINEERING
+   Main JavaScript
+   ================================================== */
 
-      if (!slides.length || !dotsContainer || !prev || !next) return;
+'use strict';
 
-      let current = 0;
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
 
-      function showSlide(index) {
-        slides.forEach((slide, i) => {
-          slide.classList.toggle("active", i === index);
-        });
+function activate(buttons, selected) {
+  buttons.forEach(button => {
+    const active = button === selected;
 
-        Array.from(dotsContainer.children).forEach((dot, i) => {
-          dot.classList.toggle("active", i === index);
-          dot.setAttribute("aria-current", i === index ? "true" : "false");
-        });
-
-        current = index;
-      }
-
-      // Build dots
-      slides.forEach((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "dot";
-        dot.setAttribute("aria-label", `Go to service ${i + 1}`);
-        dot.addEventListener("click", () => showSlide(i));
-        dotsContainer.appendChild(dot);
-      });
-
-      prev.addEventListener("click", () => {
-        showSlide((current - 1 + slides.length) % slides.length);
-      });
-
-      next.addEventListener("click", () => {
-        showSlide((current + 1) % slides.length);
-      });
-
-      // Optional: keyboard support
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowLeft") prev.click();
-        if (e.key === "ArrowRight") next.click();
-      });
-
-      showSlide(0);
-    });
- 
-
- 
-  document.addEventListener("DOMContentLoaded", () => {
-    const dropdown = document.querySelector(".dropdown");
-    const toggle = document.querySelector(".dropdown-toggle");
-    const menu = document.querySelector(".dropdown-menu");
-
-    if (!dropdown || !toggle || !menu) return;
-
-    // Toggle open/close on click
-    toggle.addEventListener("click", (e) => {
-      e.preventDefault();
-      const isOpen = dropdown.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-    });
-
-    // Close when clicking outside
-    document.addEventListener("click", (e) => {
-      if (!dropdown.contains(e.target)) {
-        dropdown.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // Close on Escape
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        dropdown.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // Close after clicking a menu link (and allow scroll)
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        dropdown.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      });
-    });
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
   });
+}
 
-// Contact Form Submission
-document.addEventListener("DOMContentLoaded", () => {
-  const form = document.querySelector(".contact-form");
-  const success = document.getElementById("form-success");
-  const error = document.getElementById("form-error");
-  const submit = document.querySelector(".contact-submit");
 
-  if (!form || !success || !error || !submit) return;
+/* ==================================================
+   1. MOBILE NAVIGATION
+   ================================================== */
 
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
+const dropdown = $('.dropdown');
+const toggle = $('.dropdown-toggle');
+const menu = $('#mobile-menu');
 
-    submit.disabled = true;
-    submit.textContent = "Sending...";
-    error.hidden = true;
+function setMenu(open) {
+  dropdown.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  menu.hidden = !open;
+}
 
-    try {
-      const response = await fetch(form.action, {
-        method: "POST",
-        body: new FormData(form),
-        headers: {
-          "Accept": "application/json"
-        }
-      });
+toggle.addEventListener('click', () => {
+  setMenu(menu.hidden);
+});
 
-      if (response.ok) {
-        form.reset();
-        form.hidden = true;
-        success.hidden = false;
-
-        success.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-      } else {
-        error.hidden = false;
-      }
-
-    } catch (err) {
-      error.hidden = false;
-
-    } finally {
-      submit.disabled = false;
-      submit.textContent = "Submit";
-    }
-  });
-
-  const homeButton = success.querySelector(".form-home-btn");
-
-  if (homeButton) {
-    homeButton.addEventListener("click", () => {
-      success.hidden = true;
-      form.hidden = false;
-    });
+document.addEventListener('click', e => {
+  if (!dropdown.contains(e.target)) {
+    setMenu(false);
   }
 });
 
-// =========================
-// Interactive Project Support Selector
-// =========================
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !menu.hidden) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
 
-document.addEventListener("DOMContentLoaded", () => {
+menu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    setMenu(false);
+  });
+});
 
-  const panel = document.getElementById("project-support");
 
-  if (!panel) return;
+/* ==================================================
+   2. CONTACT FORM AND ENQUIRY PREFILL
+   ================================================== */
 
-  const stageButtons =
-    panel.querySelectorAll(".lifecycle-step");
+const form = $('.contact-form');
+const message = $('#message');
+const success = $('#form-success');
+const error = $('#form-error');
+const submit = $('.contact-submit');
 
-  const optionsContainer =
-    document.getElementById("requirement-options");
+let previousPrefill = '';
 
-  const description =
-    document.getElementById("requirement-description");
+function prefill(text) {
 
-  const enquiryButton =
-    document.getElementById("requirements-submit");
+  if (submit.disabled) return;
+
+  form.hidden = false;
+  success.hidden = true;
+  error.hidden = true;
+
+  let existing = message.value;
+
+  // Remove previous automatic selection while
+  // preserving the visitor's own message.
 
   if (
-    !stageButtons.length ||
-    !optionsContainer ||
-    !description ||
-    !enquiryButton
-  ) return;
-
-
-  // Project stages and available support services
-
-  const projectStages = {
-
-    planning: {
-
-      label: "Planning",
-
-      services: [
-
-        {
-          name: "Construction Readiness",
-          description:
-            "Technical reviews and preparation before construction begins."
-        },
-
-        {
-          name: "QA Planning",
-          description:
-            "Develop inspection plans, quality processes and supporting documentation."
-        },
-
-        {
-          name: "Technical Coordination",
-          description:
-            "Coordinate technical requirements and construction interfaces."
-        }
-
-      ]
-
-    },
-
-    construction: {
-
-      label: "Construction",
-
-      services: [
-
-        {
-          name: "Site Engineering & Supervision",
-          description:
-            "Hands-on engineering and supervision integrated into your existing project team."
-        },
-
-        {
-          name: "Quality & Compliance",
-          description:
-            "Inspections, ITPs, quality documentation and compliance tracking."
-        },
-
-        {
-          name: "Building Services Coordination",
-          description:
-            "Multidisciplinary building services coordination and practical technical support."
-        },
-
-        {
-          name: "Additional Site Resources",
-          description:
-            "Flexible engineering resources during staff absences or periods of increased workload."
-        }
-
-      ]
-
-    },
-
-    commissioning: {
-
-      label: "Commissioning",
-
-      services: [
-
-        {
-          name: "Commissioning Coordination",
-          description:
-            "Coordinate commissioning activities and track outstanding requirements."
-        },
-
-        {
-          name: "Testing & Witnessing",
-          description:
-            "Support testing, witnessing and verification activities across construction disciplines."
-        },
-
-        {
-          name: "Services Integration",
-          description:
-            "Coordinate interfaces between mechanical, electrical and other building services."
-        }
-
-      ]
-
-    },
-
-    handover: {
-
-      label: "Handover",
-
-      services: [
-
-        {
-          name: "Defect Management",
-          description:
-            "Coordinate outstanding defects, remedial works and close-out activities."
-        },
-
-        {
-          name: "Compliance & Documentation",
-          description:
-            "Support O&M manuals, as-built documentation and compliance deliverables."
-        },
-
-        {
-          name: "Project Close-out",
-          description:
-            "Progress outstanding project requirements towards completion and handover."
-        }
-
-      ]
-
-    }
-
-  };
-
-
-  // Default selection
-
-  let currentStage = "construction";
-  let currentRequirement = 0;
-
-
-  // Update selected requirement
-
-  function selectRequirement(index) {
-
-    const services =
-      projectStages[currentStage].services;
-
-    if (!services[index]) return;
-
-    currentRequirement = index;
-
-    const requirementButtons =
-      optionsContainer.querySelectorAll(
-        ".requirement-option"
-      );
-
-    requirementButtons.forEach((button, i) => {
-
-      const isActive = i === index;
-
-      button.classList.toggle(
-        "active",
-        isActive
-      );
-
-      button.setAttribute(
-        "aria-pressed",
-        String(isActive)
-      );
-
-    });
-
-    description.textContent =
-      services[index].description;
-
+    previousPrefill &&
+    existing.startsWith(previousPrefill)
+  ) {
+    existing = existing.slice(previousPrefill.length);
   }
 
+  previousPrefill = text + '\n\n';
 
-  // Display services for selected project stage
+  message.value = previousPrefill + existing.trim();
 
-  function selectStage(stage) {
+}
 
-    if (!projectStages[stage]) return;
 
-    currentStage = stage;
-    currentRequirement = 0;
+/* Contact form submission */
 
-    stageButtons.forEach((button) => {
+form.addEventListener('submit', async e => {
 
-      const isActive =
-        button.dataset.stage === stage;
+  e.preventDefault();
 
-      button.classList.toggle(
-        "active",
-        isActive
-      );
+  if (submit.disabled) return;
 
-      button.setAttribute(
-        "aria-pressed",
-        String(isActive)
-      );
+  submit.disabled = true;
+  submit.textContent = 'Sending...';
+  error.hidden = true;
 
-    });
+  try {
 
-    optionsContainer.replaceChildren();
-
-    projectStages[stage].services.forEach(
-      (service, index) => {
-
-        const button =
-          document.createElement("button");
-
-        button.type = "button";
-
-        button.className =
-          "requirement-option";
-
-        button.textContent =
-          service.name;
-
-        button.setAttribute(
-          "aria-pressed",
-          "false"
-        );
-
-        button.addEventListener("click", () => {
-
-          selectRequirement(index);
-
-        });
-
-        optionsContainer.appendChild(button);
-
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: {
+        Accept: 'application/json'
       }
-    );
+    });
 
-    selectRequirement(0);
+    if (!response.ok) {
+      throw new Error('Submission failed');
+    }
+
+    form.reset();
+
+    previousPrefill = '';
+
+    form.hidden = true;
+    success.hidden = false;
+
+    success.scrollIntoView({
+      block: 'center'
+    });
+
+  } catch (err) {
+
+    error.hidden = false;
+
+  } finally {
+
+    submit.disabled = false;
+    submit.textContent = 'Submit Enquiry →';
 
   }
 
-
-  // Project stage buttons
-
-  stageButtons.forEach((button) => {
-
-    button.addEventListener("click", () => {
-
-      selectStage(button.dataset.stage);
-
-    });
-
-  });
+});
 
 
-  // Populate the contact form
+/* Return to homepage after submission */
 
-  enquiryButton.addEventListener("click", () => {
+$('.form-home-btn').addEventListener('click', () => {
 
-    const form =
-      document.querySelector(".contact-form");
-
-    const success =
-      document.getElementById("form-success");
-
-    if (!form) return;
-
-    // Restore form if a previous enquiry was submitted
-
-    form.hidden = false;
-
-    if (success) {
-      success.hidden = true;
-    }
-
-    const messageField =
-      form.querySelector("textarea");
-
-    if (!messageField) return;
-
-    const selectedStage =
-      projectStages[currentStage];
-
-    const selectedService =
-      selectedStage.services[currentRequirement];
-
-    const enquiryText =
-      "Project stage: " + selectedStage.label +
-      "\nSupport required: " + selectedService.name;
-
-    // Preserve any message already entered by the visitor
-
-    const existingMessage =
-      messageField.value
-        .replace(
-          /^Project stage: [^\n]*\nSupport required: [^\n]*(?:\n\n)?/,
-          ""
-        )
-        .trim();
-
-    messageField.value =
-      enquiryText +
-      "\n\n" +
-      existingMessage;
-
-  });
-
-
-  // Initialise the project selector
-
-  selectStage("construction");
+  success.hidden = true;
+  form.hidden = false;
 
 });
 
-// =========================
-// About Us - Engagement Models
-// =========================
 
-document.addEventListener("DOMContentLoaded", () => {
+/* ==================================================
+   3. INTERACTIVE PROJECT LIFECYCLE
+   ================================================== */
 
-  const section =
-    document.getElementById("engagement-models");
+const stages = {
 
-  if (!section) return;
+  planning: {
 
-  const cards =
-    section.querySelectorAll(".engagement-card");
+    label: 'Planning',
 
-  const details =
-    document.getElementById("engagement-details");
+    options: [
 
-  const title =
-    document.getElementById("engagement-title");
+      [
+        'Construction Readiness',
+        'Technical reviews and preparation before construction begins.'
+      ],
 
-  const description =
-    document.getElementById("engagement-description");
+      [
+        'QA Planning',
+        'Prepare inspection plans and documentation within your existing quality systems.'
+      ],
 
-  const examples =
-    document.getElementById("engagement-examples");
-
-  const contactButton =
-    document.getElementById("engagement-contact");
-
-  if (
-    !cards.length ||
-    !details ||
-    !title ||
-    !description ||
-    !examples ||
-    !contactButton
-  ) return;
-
-
-  // Available engagement models
-
-  const engagementModels = {
-
-    "short-term": {
-
-      title: "Short-Term Support",
-
-      description:
-        "Temporary engineering and site support during " +
-        "staff absences, peak workloads or critical " +
-        "construction activities.",
-
-      examples: [
-        "Staff leave coverage",
-        "Peak workload support",
-        "Temporary site supervision"
+      [
+        'Technical Coordination',
+        'Coordinate technical requirements and construction interfaces.'
       ]
 
-    },
+    ]
 
-    "work-package": {
+  },
 
-      title: "Work Package Support",
 
-      description:
-        "Take ownership of an agreed package of " +
-        "construction support responsibilities, with " +
-        "clearly defined scope and deliverables.",
+  construction: {
 
-      examples: [
-        "QA and inspection packages",
-        "Commissioning coordination",
-        "Handover documentation"
+    label: 'Construction',
+
+    options: [
+
+      [
+        'Site Engineering & Supervision',
+        'Hands-on engineering and supervision integrated into your existing project team.'
+      ],
+
+      [
+        'Quality & Compliance',
+        'Inspections, ITPs, quality documentation and compliance tracking.'
+      ],
+
+      [
+        'Building Services Coordination',
+        'Multidisciplinary building services coordination and practical technical support.'
+      ],
+
+      [
+        'Additional Site Resources',
+        'Flexible engineering resources during staff absences or periods of increased workload.'
       ]
 
-    },
+    ]
 
-    "ongoing": {
+  },
 
-      title: "Ongoing Project Support",
 
-      description:
-        "Provide consistent engineering and construction " +
-        "support over an agreed period, integrating into " +
-        "your existing project delivery team.",
+  commissioning: {
 
-      examples: [
-        "Site engineering support",
-        "Quality management",
-        "Building services coordination"
+    label: 'Commissioning',
+
+    options: [
+
+      [
+        'Commissioning Coordination',
+        'Coordinate commissioning activities and track outstanding requirements.'
+      ],
+
+      [
+        'Testing & Witnessing',
+        'Support testing, witnessing and verification activities across construction disciplines.'
+      ],
+
+      [
+        'Services Integration',
+        'Coordinate interfaces between mechanical, electrical and other building services.'
       ]
 
-    }
+    ]
 
-  };
-
-
-  // Default engagement model
-
-  let selectedModel = "short-term";
+  },
 
 
-  // Update selected engagement model
+  handover: {
 
-  function selectEngagement(model) {
+    label: 'Handover',
 
-    if (!engagementModels[model]) return;
+    options: [
 
-    selectedModel = model;
+      [
+        'Defect Management',
+        'Coordinate outstanding defects, remedial works and close-out activities.'
+      ],
 
-    const data = engagementModels[model];
+      [
+        'Compliance & Documentation',
+        'Support O&M manuals, as-built documentation and compliance deliverables.'
+      ],
 
+      [
+        'Project Close-out',
+        'Progress outstanding project requirements towards completion and handover.'
+      ]
 
-    // Update active cards
-
-    cards.forEach((card) => {
-
-      const isActive =
-        card.dataset.engagement === model;
-
-      card.classList.toggle(
-        "active",
-        isActive
-      );
-
-      card.setAttribute(
-        "aria-pressed",
-        String(isActive)
-      );
-
-    });
-
-
-    // Update engagement details
-
-    title.textContent = data.title;
-
-    description.textContent = data.description;
-
-    examples.replaceChildren();
-
-    data.examples.forEach((example) => {
-
-      const item = document.createElement("li");
-
-      item.textContent = example;
-
-      examples.appendChild(item);
-
-    });
-
-
-    // Restart transition animation
-
-    details.classList.remove("is-updating");
-
-    void details.offsetWidth;
-
-    details.classList.add("is-updating");
+    ]
 
   }
 
+};
 
-  // Engagement card click events
 
-  cards.forEach((card) => {
+/* Project lifecycle elements */
 
-    card.addEventListener("click", () => {
+const stageButtons = $$('.lifecycle-step');
+const options = $('#requirement-options');
 
-      selectEngagement(
-        card.dataset.engagement
-      );
+let currentStage = 'construction';
+let currentRequirement = 0;
 
-    });
 
+/* Update selected requirement */
+
+function selectRequirement(index) {
+
+  currentRequirement = index;
+
+  const buttons = [...options.children];
+
+  activate(buttons, buttons[index]);
+
+  $('#requirement-description').textContent =
+    stages[currentStage].options[index][1];
+
+}
+
+
+/* Update selected project stage */
+
+function selectStage(stage) {
+
+  currentStage = stage;
+
+  activate(
+    stageButtons,
+    stageButtons.find(
+      button => button.dataset.stage === stage
+    )
+  );
+
+  options.replaceChildren(
+
+    ...stages[stage].options.map(([name], index) => {
+
+      const button = document.createElement('button');
+
+      button.type = 'button';
+      button.className = 'requirement-option';
+      button.textContent = name;
+
+      button.addEventListener('click', () => {
+        selectRequirement(index);
+      });
+
+      return button;
+
+    })
+
+  );
+
+  selectRequirement(0);
+
+}
+
+
+/* Project stage click events */
+
+stageButtons.forEach(button => {
+
+  button.addEventListener('click', () => {
+    selectStage(button.dataset.stage);
   });
-
-
-  // Populate contact form
-
-  contactButton.addEventListener("click", () => {
-
-    const form =
-      document.querySelector(".contact-form");
-
-    const success =
-      document.getElementById("form-success");
-
-    if (!form) return;
-
-    form.hidden = false;
-
-    if (success) {
-      success.hidden = true;
-    }
-
-    const messageField =
-      form.querySelector("textarea");
-
-    if (!messageField) return;
-
-    const data =
-      engagementModels[selectedModel];
-
-    const existingMessage =
-      messageField.value
-        .replace(/^Engagement model: [^\n]*(?:\n|$)/gm, "")
-        .trim();
-
-    messageField.value =
-      "Engagement model: " +
-      data.title +
-      "\n\n" +
-      existingMessage;
-
-  });
-
-
-  // Initialise engagement section
-
-  selectEngagement("short-term");
 
 });
+
+
+/* Populate contact form with selected requirements */
+
+$('#requirements-submit').addEventListener('click', () => {
+
+  prefill(
+    `Project stage: ${stages[currentStage].label}\n` +
+    `Support required: ${stages[currentStage].options[currentRequirement][0]}`
+  );
+
+});
+
+
+/* Initialise project lifecycle */
+
+selectStage(currentStage);
+
+
+/* ==================================================
+   4. EXPERTISE & SERVICES
+   Option C - Selective Experience Metrics
+   ================================================== */
+
+const services = {
+
+  /* Site Engineering & Supervision */
+
+  site: {
+
+    tasks: [
+
+      'Site supervision and technical support',
+      'Subcontractor coordination',
+      'Construction sequencing',
+      'Technical issue resolution'
+
+    ],
+
+    experience:
+
+      'Hands-on experience across three new buildings, covering foundations, concrete, precast, façades and interior finishes.'
+
+  },
+
+
+  /* Quality Management & Inspections */
+
+  quality: {
+
+    tasks: [
+
+      'Administration of existing QA systems',
+      'Inspection and test plans',
+      'Quality inspections and documentation',
+      'Defect and non-conformance management'
+
+    ],
+
+    experience:
+
+      'Experience administering construction quality systems across approximately 40 QA packages, from installation through to defect close-out.'
+
+  },
+
+
+  /* Building Services Coordination */
+
+  services: {
+
+    tasks: [
+
+      'Multidisciplinary building services coordination',
+      'Installation sequencing',
+      'Technical interfaces and shop drawing coordination',
+      'Substation works coordination'
+
+    ],
+
+    experience:
+
+      'Coordination experience across seven building services disciplines: electrical, mechanical, fire, hydraulics, nurse call, security and data, including two new substations and one upgrade.'
+
+  },
+
+
+  /* Commissioning Coordination */
+
+  commission: {
+
+    tasks: [
+
+      'Commissioning planning and tracking',
+      'Testing and witnessing coordination',
+      'Systems fine-tuning support',
+      'Commissioning defect close-out'
+
+    ],
+
+    experience:
+
+      'Commissioning involvement across all seven building services disciplines, from commissioning planning through to testing, witnessing and fine-tuning.'
+
+  },
+
+
+  /* Compliance & Handover */
+
+  handover: {
+
+    tasks: [
+
+      'CPU and CCC coordination',
+      'Council inspection coordination',
+      'O&M and as-built documentation',
+      'Client handover support'
+
+    ],
+
+    experience:
+
+      'Experience supporting five client handovers, eight CPU applications and three CCC applications, including regulatory inspections and compliance documentation.'
+
+  },
+
+
+  /* Live Environment Management */
+
+  live: {
+
+    tasks: [
+
+      'Disruption planning and coordination',
+      'Services shutdown coordination',
+      'Critical activity planning',
+      'Operational stakeholder coordination'
+
+    ],
+
+    experience:
+
+      'Experience in operational healthcare environments, including 20+ services shutdowns and 200+ disruption notices submitted.'
+
+  },
+
+
+  /* Technical & Project Support */
+
+  support: {
+
+    tasks: [
+
+      'RFI and technical submission tracking',
+      'Technical documentation and document control',
+      'Consultant coordination',
+      'Project administration'
+
+    ],
+
+    experience:
+
+      'Practical experience resolving technical queries, coordinating consultants and maintaining construction documentation across multidisciplinary project teams.'
+
+  }
+
+};
+
+
+/* ==================================================
+   5. INTERACTIVE SERVICE SELECTION
+   ================================================== */
+
+const serviceButtons = $$('.service-choice');
+
+let selectedService = serviceButtons[0];
+
+
+/* Update selected service */
+
+function selectService(button) {
+
+  selectedService = button;
+
+  activate(serviceButtons, button);
+
+  const key = button.dataset.service;
+  const data = services[key];
+
+
+  /* Update service heading */
+
+  $('#service-title').textContent =
+    button.querySelector('span').textContent;
+
+
+  /* Update service icon */
+
+  $('#detail-icon-use').setAttribute(
+    'href',
+    '#i-' + key
+  );
+
+
+  /* Update service capabilities */
+
+  $('#service-tasks').replaceChildren(
+
+    ...data.tasks.map(task => {
+
+      const li = document.createElement('li');
+
+      li.textContent = task;
+
+      return li;
+
+    })
+
+  );
+
+
+  /* Update relevant professional experience */
+
+  $('#service-experience').textContent =
+    data.experience;
+
+}
+
+
+/* Service selection click events */
+
+serviceButtons.forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    selectService(button);
+
+  });
+
+});
+
+
+/* Populate contact form with selected service */
+
+$('#service-enquiry').addEventListener('click', () => {
+
+  prefill(
+    'Support required: ' +
+    selectedService.querySelector('span').textContent
+  );
+
+});
+
+
+/* Initialise expertise and services section */
+
+selectService(selectedService);
+
+
+/* ==================================================
+   END OF JAVASCRIPT
+   ================================================== */
